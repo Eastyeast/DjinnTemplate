@@ -1,0 +1,156 @@
+DJINN THEME API — use import theme
+All parent arguments are existing widgets; never create another Tk root.
+Use pack/grid/place after construction, not as constructor options.
+The lists below are constructor keywords, not options for every .config call.
+Use from_ in Python for the Tk option named from.
+Use built-in palettes unless custom colors are necessary (e.g. drawing swatches).
+Do not access undocumented/private attributes of themed widgets (_btn_bg,
+_btn_glow, _persistent_active, etc.) or private theme module members.
+The active CustomTkinter skin may not create them. Keep app-specific state in
+your own variables. Use public calls, e.g. btn.config(bg=theme.ACCENT,
+fg=theme.FG_ON_ACCENT) and btn.cget("bg"), rather than private fields.
+
+Frame(parent, **kw)
+  Keywords: background, bd, bg, borderwidth, class, colormap, container, cursor, height, highlightbackground, highlightcolor, highlightthickness, padx, pady, parent, relief, takefocus, visual, width
+  Example: theme.Frame(parent).pack()
+
+Panel(parent, **kw)
+  Keywords: background, bd, bg, borderwidth, class, colormap, container, cursor, height, highlightbackground, highlightcolor, highlightthickness, padx, pady, parent, relief, takefocus, visual, width
+  Example: theme.Panel(parent).pack()
+
+Label(parent, text='', size=10, bold=False, muted=False, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, bold, borderwidth, compound, cursor, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, justify, muted, padx, pady, parent, relief, size, state, takefocus, text, textvariable, underline, width, wraplength
+  Example: theme.Label(parent).pack()
+
+Title(parent, text, size=16, neon=False, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, borderwidth, compound, cursor, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, justify, neon, padx, pady, parent, relief, size, state, takefocus, text, textvariable, underline, width, wraplength
+  Example: theme.Title(parent, "Example").pack()
+
+Button(parent, text, command=None, kind='default', size=10, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, borderwidth, command, compound, cursor, default, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, justify, kind, overrelief, padx, pady, parent, relief, repeatdelay, repeatinterval, size, state, takefocus, text, textvariable, tip, underline, width, wraplength
+  Example: theme.Button(parent, "Example").pack()
+
+Entry(parent, textvariable=None, **kw)
+  Keywords: background, bd, bg, borderwidth, cursor, disabledbackground, disabledforeground, exportselection, fg, font, foreground, highlightbackground, highlightcolor, highlightthickness, insertbackground, insertborderwidth, insertofftime, insertontime, insertwidth, invalidcommand, invcmd, justify, parent, readonlybackground, relief, selectbackground, selectborderwidth, selectforeground, show, state, takefocus, textvariable, validate, validatecommand, vcmd, width, xscrollcommand
+  Example: theme.Entry(parent).pack()
+
+Listbox(parent, **kw)
+  Keywords: activestyle, background, bd, bg, borderwidth, cursor, disabledforeground, exportselection, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, justify, listvariable, parent, relief, selectbackground, selectborderwidth, selectforeground, selectmode, setgrid, state, takefocus, width, xscrollcommand, yscrollcommand
+  Example: theme.Listbox(parent).pack()
+
+Text(parent, **kw)
+  Keywords: autoseparators, background, bd, bg, blockcursor, borderwidth, cursor, endline, exportselection, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, inactiveselectbackground, insertbackground, insertborderwidth, insertofftime, insertontime, insertunfocussed, insertwidth, maxundo, padx, pady, parent, relief, selectbackground, selectborderwidth, selectforeground, setgrid, spacing1, spacing2, spacing3, startline, state, tabs, tabstyle, takefocus, undo, width, wrap, xscrollcommand, yscrollcommand
+  Example: theme.Text(parent).pack()
+
+Canvas(parent, **kw)
+  Keywords: background, bd, bg, borderwidth, closeenough, confine, cursor, height, highlightbackground, highlightcolor, highlightthickness, insertbackground, insertborderwidth, insertofftime, insertontime, insertwidth, offset, parent, relief, scrollregion, selectbackground, selectborderwidth, selectforeground, state, takefocus, width, xscrollcommand, xscrollincrement, yscrollcommand, yscrollincrement
+  Example: theme.Canvas(parent).pack()
+
+Scale(parent, **kw)
+  Keywords: activebackground, background, bd, bg, bigincrement, borderwidth, command, cursor, digits, fg, font, foreground, from, highlightbackground, highlightcolor, highlightthickness, label, length, orient, parent, relief, repeatdelay, repeatinterval, resolution, showvalue, sliderlength, sliderrelief, state, takefocus, tickinterval, to, troughcolor, variable, width
+  Example: theme.Scale(parent).pack()
+
+Spinbox(parent, **kw)
+  Keywords: activebackground, background, bd, bg, borderwidth, buttonbackground, buttoncursor, buttondownrelief, buttonuprelief, command, cursor, disabledbackground, disabledforeground, exportselection, fg, font, foreground, format, from, highlightbackground, highlightcolor, highlightthickness, increment, insertbackground, insertborderwidth, insertofftime, insertontime, insertwidth, invalidcommand, invcmd, justify, parent, readonlybackground, relief, repeatdelay, repeatinterval, selectbackground, selectborderwidth, selectforeground, state, takefocus, textvariable, to, validate, validatecommand, values, vcmd, width, wrap, xscrollcommand
+  Example: theme.Spinbox(parent).pack()
+
+Checkbutton(parent, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, borderwidth, command, compound, cursor, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, indicatoron, justify, offrelief, offvalue, onvalue, overrelief, padx, pady, parent, relief, selectcolor, selectimage, state, takefocus, text, textvariable, tristateimage, tristatevalue, underline, variable, width, wraplength
+  Example: theme.Checkbutton(parent).pack()
+
+Radiobutton(parent, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, borderwidth, command, compound, cursor, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, indicatoron, justify, offrelief, overrelief, padx, pady, parent, relief, selectcolor, selectimage, state, takefocus, text, textvariable, tristateimage, tristatevalue, underline, value, variable, width, wraplength
+  Example: theme.Radiobutton(parent).pack()
+
+notebook(parent, **kw)
+  Keywords: class, cursor, height, padding, parent, style, takefocus, width
+  Example: theme.notebook(parent).pack()
+
+Progressbar(parent, **kw)
+  Keywords: class, cursor, length, maximum, mode, orient, parent, phase, style, takefocus, value, variable
+  Example: theme.Progressbar(parent).pack()
+
+Separator(parent, vertical=False, **kw)
+  Keywords: background, bd, bg, borderwidth, class, colormap, container, cursor, height, highlightbackground, highlightcolor, highlightthickness, padx, pady, parent, relief, takefocus, vertical, visual, width
+  Example: theme.Separator(parent).pack()
+
+Card(parent, **kw)
+  Keywords: background, bd, bg, borderwidth, class, colormap, container, cursor, height, highlightbackground, highlightcolor, highlightthickness, padx, pady, parent, relief, takefocus, visual, width
+  Example: theme.Card(parent).pack()
+
+SectionLabel(parent, text, **kw)
+  Keywords: activebackground, activeforeground, anchor, background, bd, bg, bitmap, borderwidth, compound, cursor, disabledforeground, fg, font, foreground, height, highlightbackground, highlightcolor, highlightthickness, image, justify, padx, pady, parent, relief, state, takefocus, text, textvariable, underline, width, wraplength
+  Example: theme.SectionLabel(parent, "Example").pack()
+
+CardButton(parent, text, command=None, icon='', size=10, **kw)
+  Keywords: command, icon, parent, size, text
+  Example: theme.CardButton(parent, "Example").pack()
+
+Tooltip(widget, text, delay=450)
+Small dark hover hint:  theme.Tooltip(widget, "What this does").
+
+StatusLine(parent, size=9, **kw)
+Inline replacement for messagebox.showinfo/showwarning/showerror.
+
+A single-line label that changes color with the kind of message.
+Unlike a popup, it never blocks -- call .info()/.warning()/.error()
+to update it and move on.
+
+    status = theme.StatusLine(parent)
+    status.pack(anchor="w", padx=12, pady=(0, 4))
+    status.info("Scan complete.")
+    status.error("Could not read a frame for cropping.")
+    status.clear()
+
+ConfirmBar(parent, confirm_text='Yes', cancel_text='Cancel', kind='danger', **kw)
+Inline replacement for messagebox.askyesno / askokcancel.
+
+Hidden until .ask() is called. Not blocking -- pass callbacks instead
+of checking a return value:
+
+    confirm = theme.ConfirmBar(parent)
+    confirm.ask(
+        "Delete 5 files? This cannot be undone.",
+        on_yes=do_delete,
+        pack_kw=dict(fill="x", padx=12, pady=(0, 6), before=anchor),
+    )
+
+For askyesnocancel (Save / Don't Save / Cancel), pass on_alt and
+alt_text -- a third button is packed between Yes and Cancel.
+
+InputBar(parent, submit_text='OK', cancel_text='Cancel', width=24, **kw)
+Inline replacement for simpledialog.askstring.
+
+Hidden until .ask() is called with a prompt and a submit callback;
+on_submit(text) fires on Enter/submit, on_cancel() on Escape/cancel:
+
+    input_bar = theme.InputBar(parent)
+    input_bar.ask("New event title:", on_submit=create_event)
+
+parse_drop(root, data)
+Turn a tkdnd drop string into a clean list of paths.
+
+Paths with spaces arrive wrapped in {braces}; Tcl's own list parser
+handles that (and mixed braced/unbraced lists) correctly.
+
+expand_drop(paths, exts=None, folders='expand', recursive=True, skip_dirs=())
+Resolve dropped paths into (files, folders_found).
+
+exts     -- tuple/set of lowercase extensions ('.png', ...) to keep; None keeps all files.
+folders  -- 'expand' walks dropped folders for matching files, 'keep' returns
+            folders untouched in the second list, 'ignore' skips them.
+
+enable_drop(root, widgets, on_paths, highlight=None, text=False)
+Make `widgets` (and everything inside them) accept dropped files.
+
+on_paths(list_of_paths) is called on a drop. `highlight` is an optional
+frame that gets an accent border while something is dragged over it.
+text=True also accepts dropped text (e.g. magnet links), passed as one item.
+Returns a rescan() function -- call it after you build new child widgets
+so they accept drops too. Returns None if drag & drop isn't available.
+
+Button palettes: default, primary, info, danger.
+Custom swatch: theme.Button(parent, "", command=pick, bg="#ff0000", fg="#ffffff", activebackground="#ff0000")
+CardButton is a home tile; extra widget keywords are ignored.
+For helper methods and callback signatures, read Reference/theme.py.
+Tk option availability may vary by platform; startup test checks real widgets.

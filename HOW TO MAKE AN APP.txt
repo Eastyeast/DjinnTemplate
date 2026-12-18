@@ -1,0 +1,30 @@
+1. Give the AI this whole DjinnTemplate.zip, not just the rules.
+2. Describe the requested app. Ask for a finished .djinn file and a rule-by-rule test report.
+3. Build the Enhanced .djinn using: python djinn_enhanced.py pack Template MyApp.djinn
+   The source folder contains info.json, app.py, LICENSE and THIRD_PARTY_NOTICES.md at its root.
+   Never rename a plain ZIP to .djinn. Legacy archives are rejected.
+   Include only app-specific source, permitted assets and notices. Never include Reference,
+   venvs, installed packages, executables, wheels or models.
+4. Run: python check_app.py path/to/app.djinn
+   The checker runs no app code. It checks the actual add-app validator and reports warnings.
+   On Windows, run this in Command Prompt with Python 3.12 and the Djinn Bin core
+   packages installed, or use the Python in Djinn Bin's .djinn-runtime:
+     "C:\path\to\DjinnBin\.djinn-runtime\Scripts\python.exe" check_app.py "path\to\app.djinn"
+   On Linux, use Djinn Bin's .djinn-runtime/bin/python in the same way.
+   Replace example paths with your actual paths. The checker uses both OS command lists
+   on either platform. Actual startup and operating-system tests still need each OS.
+5. Read THEME_API.txt. For a trusted app, run python check_app.py path/to/app.djinn --startup
+   (use xvfb-run -a before python on headless Linux). Install declared dependencies separately.
+   Fix errors, repeat tests, and report anything not tested.
+6. In Djinn Bin, press + Add app and test the actual features. Only add apps you trust.
+
+7. Target Python 3.12. Djinn Bin can install it with permission on supported
+   systems; otherwise users install it separately. Djinn Bin sets up its core
+   environment and packages automatically. Only declare external_python if genuinely needed;
+   follow Rule 14 and test the external interpreter version and pip availability.
+   App requirements are in apps/<app id>/packages, not the shared venv. Follow Rule 14
+   for PYTHONPATH in Python subprocesses and terminal commands. Test imports in a clean
+   Djinn Bin setup, including installation paths with spaces.
+
+8. Verify third-party licenses and preserve required notices. Do not ship downloaded dependencies.
+   Report anything whose license or permission could not be confirmed.

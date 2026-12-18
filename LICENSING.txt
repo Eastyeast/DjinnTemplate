@@ -1,0 +1,7 @@
+The template and project-owned reference code are MIT licensed. Apps created from the template may use a compatible license chosen by their authors. Preserve applicable existing notices. Djinn Bin and the official DjinnApps collection use GPL-3.0-only; independently created apps are not required by this template to use GPL.
+
+Ship only original/permitted source and assets and required notices. Never bundle
+installed packages, external helper binaries, runtimes or model weights. List
+third-party software and model sources in THIRD_PARTY_NOTICES.md and retain
+the original notices and license texts where applicable. Do not assume an AI
+can establish legal ownership, exact redistribution rights or compliance.

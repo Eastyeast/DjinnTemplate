@@ -1,0 +1,18 @@
+{
+  "name": "My App",
+  "version": "1.0",
+  "icon": "📝",
+  "description": "A small text editor to build from.",
+  "djinn_version": "1.0",
+  "difficulty": "Easy",
+  "category": "Everyday",
+  "accepts": [
+    "txt"
+  ],
+  "mix": false,
+  "max_files": 1,
+  "makes": [
+    "txt"
+  ],
+  "requires_python": ">=3.12,<3.13"
+}

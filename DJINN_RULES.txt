@@ -1,0 +1,388 @@
+THE DJINN RULES
+
+If you are an AI: build the app the person asks for, starting from the Template folder.
+Do not break any rule below. If a request would break one, say so instead of doing it.
+Before finishing, check the app against all 20 rules and say which ones you could not test.
+
+The Template is a working UTF-8 text editor example. Keep only what the requested app needs.
+For non-editing apps remove history, editor-specific draft code and controls. Change NAME and
+info.json together. Read the Reference files before choosing APIs; do not invent theme widgets.
+Run the included check_app.py against the finished .djinn. A passing checker is not proof of
+behavioral compliance. Report each rule as PASS, FAIL, NOT APPLICABLE or NOT TESTED, with evidence.
+
+THE REFERENCE FOLDER
+The files in Reference are built into Djinn Bin. Read them to see what you can call, but never
+put them in your .djinn file.
+  theme.py           widgets, colours and drag and drop
+  aio_djinn.py       Send to
+  aio_paths.py       where apps save things
+  aio_filedialog.py  the Open and Save window, folder boxes and pop-up sheets
+
+THE RULES
+ 1. List what the app accepts, what mixes it allows and what it makes. What the app saves or
+    sends must really be those types: a file opened as .css is sent and saved as .css, not
+    renamed to .html. If it makes several types, list them all in "makes". Save as only writes the types in "makes":
+    if the name ends in anything else, refuse in plain words (or add the right ending). Never
+    write a file whose ending says one type and whose contents are another.
+ 2. Files can only be sent to an app that accepts them.
+    Each tool may choose what it receives and what it sends, depending on what it does.
+    "accepts" and "makes" do not have to match, and either one may be empty. But never let an
+    app receive or send anything it is incapable of handling: list only the types it can
+    really open in "accepts", and only the types it can really create in "makes".
+    If some types only work one file at a time (for example pictures can be grouped, but a
+    video only goes on its own), list those types in "alone". Djinn Bin then does not offer
+    the app for them together with any other file. For any limit info.json cannot describe,
+    receive() must not take that combination, leaves the work unchanged and needs no message.
+ 3. Sent files wait in the Incoming tray until the person chooses which to use.
+ 4. Send to is only for apps that work with files. Others use [] for accepts and makes.
+ 5. Only apps where the person builds, edits or arranges something have Undo and Redo (a text
+    or image editor, a list they arrange). Apps that only view, scan, download, convert,
+    calculate or time things leave Undo and Redo out completely: no buttons, no history.
+    If in doubt, leave them out. Everything else in this rule applies only to apps that have them.
+    If something can't be undone, such as deleting a file, ask first.
+    One action is ONE Undo press. A snapshot history is also valid; native Tk Undo is optional.
+    New, Open, Clear, Insert and Paste-all each come back with a
+    single Undo, never a blank in between (see "Undo in a Tkinter Text" below).
+    Undo is forgotten when the person leaves the app. So anything that would replace saved
+    work or progress, where only Undo could bring it back (New game, Reset, Start over),
+    asks first.
+ 6. Explain anything extra in simple steps. Locations are inside the Djinn Bin folder.
+    Never use a username or a fixed drive, in the code or the instructions.
+    Do not include personal data, private paths, credentials, saved settings, or test logs
+    in the public app package. Use placeholders or dynamic paths where needed.
+ 7. The app is open source, with its source code and a license.
+    Ship only the app's own source, original or permitted assets, and required notices.
+    Never bundle installed packages, wheels, runtimes, third-party programs, model
+    weights or other downloaded dependencies in a .djinn file. Declare dependencies
+    in requirements/system_needs/models and obtain them separately from upstream
+    sources, with the person's knowledge. Include THIRD_PARTY_NOTICES.md listing
+    direct and optional dependencies, helpers and models, rights holders where known,
+    upstream source/license links, and known restrictions. If none, say so.
+    Preserve existing copyright and license notices of any lawfully reused source or
+    assets. For third-party assets or code actually included, verify redistribution
+    permission and include the full required notices and license text. Do not apply
+    the app's license to someone else's work. Model weights, executable builds and
+    bundled libraries may have different terms from the parent's source license.
+    Do not claim a license or permission you cannot verify; flag uncertainty and
+    obtain permission before distributing any such content.
+    Respect service terms, third-party content rights, and user privacy.
+    AI can inspect archive contents and read published terms, but cannot establish
+    ownership, permission, or every jurisdiction's legal requirements.
+ 8. If the app could use a Clear button, it has one. Clear never deletes files.
+    If it would wipe unsaved work, ask first or let Undo bring it back. This includes
+    results, scan lists and history shown on screen, not only things being edited. Clear
+    also must not overwrite saved work on disk unless Undo can restore it.
+ 9. Use Djinn Bin's theme (import theme) for the screen. Don't create unthemed widgets or
+    a separate Tk root/mainloop. tkinter variables, constants, events, dialogs patched by
+    theme.init(), and ttk widgets explicitly styled by theme.py are allowed. Use local
+    widget bindings. Never call bind_all/unbind_all from an app. Root bindings must use
+    add="+", keep the returned binding ID and unbind only that ID on exit.
+    Use only public theme helpers, constants and widget methods. Do NOT read
+    private widget fields such as _btn_bg, _btn_glow or _persistent_active,
+    or import theme._private helpers. The active CustomTkinter skin may not
+    have them. Keep selected/active state in your own variables, and update
+    widget colors with public config() or read them with cget(). Write-only
+    legacy private widget flags are checker warnings; do not use them in new apps.
+10. Keep the Add app screen brief and easy to scan. Give a difficulty level (Easy, Medium or Hard). Medium and
+    Hard apps have short, simple instructions when a separate user action is needed. The "instructions" field is ONE plain text
+    string (use \n for line breaks), never a list. Djinn Bin shows it as written, so a list
+    would appear with brackets and quotes. Keep each line short.
+    Aim for zero instructions when packages install automatically; never say "Press Add app
+    to install packages". Describe each system need in one short sentence per OS (aim for
+    80 characters or less), with a short name. State the action, timing, optional conditions,
+    and approximate download size when relevant. Do not duplicate system_needs in instructions.
+    Djinn Bin shows packages, paths, model details and pre-install commands under Show
+    technical details; required setup actions and commands remain available after adding.
+    The Add app screen is not a manual. Easy apps have no instructions. Medium apps have at most
+    3 lines and Hard apps at most 5, each at most 60 characters. Say only what the person must
+    do before or after pressing Add app. Do not explain how to use the app (its own screen does
+    that), and do not repeat what Djinn Bin already shows (the packages folder, the venv, the
+    list of what it accepts and makes).
+11. Be safe and honest. No hidden downloads or internet use, no secret data collecting,
+    and no changing Djinn Bin, other apps or the person's files without being asked.
+    Check a file is really the kind the app takes before opening it (by its ending, and for
+    text apps by checking it is not binary, for example it has no NUL bytes), and say so in
+    plain words if it is not. Put these checks in ONE function that every way a file gets in
+    uses: the Open button, drag and drop, and receive() from Send to. Do not assume another
+    app only sends good files. When saving back over a file the person opened, keep its
+    original text encoding.
+    An original stays protected. Any app that opens a file and can save keeps the path of the
+    file it opened (a text app too) and refuses Save as over it, and also refuses the app's
+    own draft and send files. This still holds after leaving and reopening the app: if the app
+    restores the person's work, it also remembers where the original file is.
+12. Run on both Windows and Linux.
+13. Anything can be stopped instantly, without freezing the app or damaging originals.
+    Long jobs need a Stop button and must not run on the screen's thread. Worker threads must
+    never call Tk, including root.after(). Have the GUI poll a queue with root.after(). Cancel
+    the poll and signal workers on exit. Use a process for jobs that cannot be interrupted.
+    Every job writes its temporary files under a name of its own (add a counter or random
+    number), and cleans up only that name. A job that was stopped must never be able to
+    delete the files of a newer job, even one started a moment later with the same output
+    name. Do the final rename from the screen's thread, and only for the job that is current.
+14. Keep it inside. Extras go in Djinn Bin's own Python whenever possible. Never ask to
+    download what Djinn Bin already has (see AVAILABLE AFTER DJINN BIN SETUP below). If something
+    must be installed on the PC, the Add app screen must say where its downloaded files
+    go (a folder inside Djinn Bin, or the place it is needed) and/or show the commands to
+    run. Djinn Bin keeps ONE shared venv (Djinn Bin/venv) for all apps, and the person
+    clicks a command to copy it. Use the shared venv. Only if the app's software would clash
+    with other apps may it ask for its own venv, and it must say why.
+    This includes anything the app downloads the first time a feature is used (a model, a helper
+    program): list it in system_needs with "where" inside the app's own folder, say so in the
+    system_needs description, and never put it in another app's folder
+    (the only exception is a model shared under rule 19).
+    Removing the app must show what it installed and the commands, warn that other
+    programs might need it, and offer a Remove button (no terminal) or keeping it.
+    Commands are for things the person must really type in a terminal, and nothing else.
+    Each line in commands_windows / commands_linux becomes a click-to-copy box, so it must be
+    one complete command that works when pasted. Never put a folder, a path, a link, a note or
+    a step in a command list (use "where" or the plain text fields for those). Ask for a
+    command only when the app cannot do the job itself: a model or helper the app can download
+    into the place model_path gives, from a button inside the app, needs no terminal command.
+    Python package paths: requirements are installed into apps/<app id>/packages, NOT
+    into the shared venv or the core runtime's site-packages. The app's GUI imports
+    them because Djinn Bin adds that directory to sys.path. A new Python process does
+    NOT inherit sys.path. Do not assume that {python} -m some_package can find a
+    package from requirements (or that core packages are in the shared venv).
+    For an in-app Python subprocess, use sys.executable and an explicit child environment:
+      env = dict(os.environ, PYTHONPATH=os.pathsep.join(p for p in sys.path if p))
+      subprocess.Popen([sys.executable, "-m", "some_package", ...], env=env, ...)
+    Use only trusted paths; do not change the parent's environment. Do not use -I or -E
+    with PYTHONPATH. For terminal commands using app packages, set PYTHONPATH to
+    "{djinn_bin}/apps/<app id>/packages" (replace <app id> with the actual app ID).
+    Examples of commands_windows and commands_linux, respectively, for Website Capture:
+      set "PYTHONPATH={djinn_bin}/apps/website_capture/packages" && {python} -m playwright --version
+      PYTHONPATH="{djinn_bin}/apps/website_capture/packages" {python} -m playwright --version
+    Windows commands are for Command Prompt, not PowerShell. {python} is already quoted.
+    These examples demonstrate the syntax; do not add unnecessary version commands to
+    system_needs. Never use sudo to run Python with user-writable packages; let the
+    trusted installer elevate only its system package operations if required.
+    Do not install the same requirements again into the shared venv just to fix imports.
+    Djinn Bin automatically restarts and resumes an approved update/removal if the app's
+    packages are already in use. Never delete or reload another app's imported modules,
+    clear sys.modules, or remove another app's package directory. Native extensions
+    cannot be reliably unloaded; incompatible dependencies still need a separate
+    interpreter/process as described below.
+    For separately installed venv-only software, verify it exists in that exact venv
+    before calling it. Test every Python command/worker using a clean Djinn Bin
+    installation with only its declared dependencies, not a globally installed module.
+    If that is unavailable, report NOT TESTED. Check generated commands in a path with spaces.
+    Python compatibility: Djinn Bin requires Python 3.12 (Tkinter and venv/ensurepip).
+    Its launcher can install the runtime with permission on supported systems;
+    otherwise users install it separately. Djinn Bin creates its own .djinn-runtime
+    environment with pip and downloads core packages on first launch. Ordinary apps use that interpreter.
+    Do not ask the user to install a second Python or pip for an ordinary app.
+    Check every dependency supports Python 3.12. If an external Python executable is genuinely necessary, declare
+    "external_python" in info.json and explain the requirement in system_needs for
+    both supported operating systems. State the supported version range, not just
+    "install Python". Use a dedicated external environment for incompatible versions;
+    never import their packages into the GUI process. Use that interpreter's
+    -m pip (not bare pip) and its available/bootstrapped pip. Only pin pip if a real
+    compatibility requirement exists. Do not ask users to change system Python.
+15. Have a name, version, icon and short description, and say which Djinn Bin version
+    the app was made for. An author is optional.
+16. Updates keep the person's settings and saved work. An autosaved draft must never
+    replace good saved work with an emptied or cleared state: after Clear, New or Open, write
+    nothing to disk until the person makes a new edit, so leaving the app and coming back
+    still shows the last real work. Never save a temporary state such as "Scanning...".
+    Undo and Redo must not autosave something the person never edited.
+    Only a real edit by the person (a text change, a paste, a stroke, a fill, an Insert) writes the
+    draft. Adding a file to a project that already has work (a new clip or track) is an Insert,
+    so it writes the draft. Opening a file into an empty project is not an edit and writes
+    nothing until the person's first real edit. Undo, Redo, Clear, New, Open and the stop function never write it on their own.
+    Do not decide this by comparing the screen with a saved "baseline": Undo of a Clear makes
+    the screen differ from the baseline without the person editing anything. Instead keep a
+    flag that only the real-edit handlers set. Flush a pending real edit before applying any
+    non-edit action; if saving fails, do not replace the pending state. The stop function writes only if a real edit is still
+    waiting to be saved.
+17. If the app could use drag and drop, it has it. Any app that accepts files also has a normal
+    Open button, always. Drag and drop alone is not enough. Open uses the same checks as a drop.
+    Every Open and Save picker lists only the file types it can actually handle.
+    Never offer "All files", "All Files", or a catch-all pattern "*" or "*.*",
+    even as an extra option alongside valid types. The checker rejects these.
+18. Every app is easy to delete from Djinn Bin. Keep everything in the app's own folders, say
+    what was installed, and leave nothing running. Temporary files (previews, send copies) are
+    reused or deleted when the app is left, so they never pile up.
+19. Downloaded models can be shared, but only if the person says yes.
+    Downloaded models require Hard difficulty and a system_needs entry. List each model in info.json: "models": [{"file": "u2net.onnx", "name": "General
+    background model", "mb": 176}]. Use the same file name only for the exact same model.
+    Get its location with aio_djinn.model_path("Your App Name", file), which gives the app's
+    own Files/<app name>/models or the shared copy. Never build that path yourself. If it
+    raises aio_djinn.DjinnError, show the message and do not download. Only download into
+    the location it gives. Create the parent folder if needed; download to a unique temporary
+    file and verify the expected size/hash when available before committing.
+    When an app is added and another added app has already downloaded the same model,
+    Djinn Bin asks whether to share it or keep a separate copy, and says what each costs.
+    Deleting the app that owns a shared model deletes the model, after a warning.
+
+20. Verify before delivery. Run check_app.py on the finished archive and fix all errors.
+    Read THEME_API.txt and use only documented widgets and arguments. Review checker warnings.
+    If a graphical display is available, run check_app.py APP.djinn --startup (or use
+    xvfb-run -a python check_app.py APP.djinn --startup on Linux). Use the real reference
+    theme and Tk mainloop; open, close and reopen the app. Fix crashes and rerun.
+    Run applicable behavioral checks below. Do not claim untested rules pass. Report each
+    rule as PASS, FAIL, NOT APPLICABLE or NOT TESTED. If dependencies or a display are
+    unavailable, state that explicitly; do not fake tests or remove features to pass.
+    Only execute app code you trust. Startup checks are not a sandbox or a security audit.
+    Package with djinn_enhanced.py, verify the final file, and run check_app.py on it.
+
+HOW A .djinn FILE WORKS
+A .djinn file MUST use Enhanced Djinn v1, not a renamed ZIP.
+Use the supplied djinn_enhanced.py: python djinn_enhanced.py pack Template MyApp.djinn
+The packer adds the magic, version, ZIP length and SHA-256 digest.
+Run python djinn_enhanced.py verify MyApp.djinn and check_app.py before delivery.
+The ZIP payload has these four files at its root (not inside a folder):
+  info.json   about the app
+  app.py      the app
+  LICENSE     an open source license
+  THIRD_PARTY_NOTICES.md  dependency credits and license information (or none)
+
+info.json needs: name, version, icon, description, djinn_version ("1.0"), difficulty,
+accepts, mix (true or false), makes.
+Use plain extension names without a dot or wildcard (e.g. "txt").
+Optional: category, max_files (a number or "any"), alone (types from accepts that only
+go one file at a time), instructions (a plain text string,
+not a list), author.
+Choose the most appropriate default category: Images, Video, Audio, Files, Everyday,
+Downloads, System or Extras. Use these exact names in "category". Djinn Bin uses the
+last category when an app requests one that does not exist in the person's settings.
+
+
+EXTRA SOFTWARE (leave these out if none is needed)
+  "requires_python": ">=3.12,<3.13"  Optional PEP 440 range for the GUI runtime;
+                                defaults to the Python 3.12 series used by Djinn Bin. Must support
+                                Python 3.12; this field does not select an interpreter.
+  "external_python": {"version": ">=3.10,<3.12", "pip": true}
+                                Only for a genuinely required system Python subprocess.
+                                version is a PEP 440 range; pip is a boolean. Add a matching
+                                system_needs entry named "Python" with platform-specific
+                                setup and version-check instructions. The app must check
+                                the selected interpreter's version and, if needed, -m pip
+                                --version before starting work, and show a helpful error.
+                                Do not assume python/python3 resolves to the right version.
+                                Current Djinn Bin displays system_needs but does not enforce
+                                these optional metadata fields automatically; the app must
+                                enforce external compatibility itself.
+
+  "requirements": ["numpy"]     Python packages that are NOT already built in. Djinn Bin downloads
+                                them into the app's folder (apps/<app id>/packages) when the
+                                person presses Add app, and shows that folder in technical details. Nothing for the
+                                person to place. The <app id> is the app's name in lowercase, with
+                                every run of spaces or symbols turned into one underscore:
+                                "Video Player" gives apps/video_player/packages. Djinn Bin shows
+                                this folder itself, so do not repeat it in instructions.
+                                difficulty is Medium or Hard.
+  "system_needs": [{
+      "name": "...",
+      "where": "{djinn_bin}/Files/My App/tool",      the folder the downloaded files go in
+      "windows": "how to install", "linux": "how to install",
+      "commands_windows": ["{python} -m pip install something"],
+      "commands_linux":   ["{python} -m pip install something"],
+      "remove_windows": "how to remove", "remove_linux": "how to remove"}]
+                                Only when it can't be a package. difficulty is Hard. Separate instructions are optional when
+                                system_needs already explains every action. Each entry needs "where" (a folder, no sentence),
+                                "commands_..." or both. Djinn Bin refuses the app otherwise.
+                                Use simple steps. If something needs a command, put it in
+                                commands_... and not in the steps, so it shows as a line the
+                                person clicks to copy. Only real commands go there.
+                                Folders (this one, the venv, "where") are shown as plain text.
+  If any commands are given for this OS, Djinn Bin makes the shared venv (<Djinn Bin>/venv)
+  when Add app is pressed, unless it exists. It stays on updates and may be removed when the
+  last app using it is removed, except when Djinn Bin itself runs from that venv.
+  "own_venv": "why"        ONLY if the software conflicts with other apps (for example it needs a
+                                different version of a package). Say what clashes, in one sentence.
+                                The app then gets its own venv in <Djinn Bin>/venvs/<app id>, deleted
+                                with the app. Leave this out otherwise.
+  Packages installed into it can be imported by app.py, but this does NOT isolate imported
+  modules in the shared GUI process. For incompatible packages use the own-venv Python in a
+  subprocess and communicate with it; do not import conflicting versions into the GUI. Fill-ins that Djinn Bin swaps for the
+  real paths on this computer (use these, never a username or a fixed drive):
+    {python}      the venv's python, already in quotes
+    {venv}        the venv's folder
+    {djinn_bin}   the Djinn Bin folder
+    {files}       Files/<app name>, where the app saves its work
+
+AVAILABLE AFTER DJINN BIN SETUP (Windows and Linux). Import these freely and never put them in
+"requirements" or in an instruction to install:
+  Python 3.12 and everything in its standard library, including tkinter
+  Pillow (PIL, including PIL.ImageTk)
+  customtkinter
+  tkinterdnd2
+  packaging
+  pip (Djinn Bin uses its core environment’s pip; no additional pip install for ordinary apps)
+Anything else, such as numpy or ffpyplayer, is not part of the core setup and must be listed.
+
+app.py needs:
+  build(parent, root)     makes the screen and returns it. To stop timers or background
+                          work when the person leaves, return (screen, stop_function).
+  receive(page, paths)    only if accepts is not empty. Gets the files chosen in the tray.
+
+Send to:  aio_djinn.send_button(frame, function_that_returns_file_paths)
+Saving:   aio_paths.tool_dir("Your App Name") gives the app's own folder.
+          Never save inside the app's code folder, because updates replace it.
+
+HOW TO BUILD THE SCREEN
+- Amounts (brightness, volume, size, speed) use a slider, theme.Scale, not + and - buttons.
+  Apply slow work when the slider is let go, not on every tiny move, and make the whole
+  drag one Undo step. Undo, Redo and Clear must move the slider back to match.
+- Send to must work without pressing Save first. Write a copy of what is on screen into
+  aio_paths.tool_dir("Your App Name") / "send" and send that. Never overwrite an original.
+  Send to opens its menu the moment it is pressed, so the function you give it must return
+  the files right then and can't wait. If making them is quick, make them inside that
+  function. If it is slow (merging, converting, many files), prepare it before the person
+  presses Send to whenever possible. Make the copy in the background as soon as what is on screen
+  changes (after a short pause, and cancel it if something changes again), and write it to a
+  temporary name first, then rename it when done. Keep a note of what the copy was made from.
+  When Send to is pressed, return the copy if it matches what is on screen. If it is still
+  being made, return [] and show in the status line "Getting it ready to send, try again in a
+  moment", and never start a second copy while one is running. Never send a copy that is
+  out of date, and never start a slow job just because Send to was pressed.
+- To show a picture, use theme.Label(frame, "") and then label.config(image=photo).
+  Keep a reference to the photo or it disappears.
+
+DRAG AND DROP
+  theme.enable_drop(root, [page], on_paths)   call after building the screen. on_paths gets a
+                                              list of files; check the type before opening.
+
+UNDO IN A TKINTER TEXT (theme.Text)
+  If using native Tk Undo rather than the starter's snapshot history, Tk puts a break in the Undo history every time the action switches between deleting and
+  inserting. So "delete everything, then insert new text" becomes TWO Undo steps, and the first
+  Undo shows a blank. To make New, Open and similar actions one step, make the text widget with
+  undo=True, autoseparators=False, and then call text.edit_separator() before and after each
+  action you want to be one step. Also call text.edit_separator() yourself when the person
+  types a new word or pauses (for example on <space>, <Return> and after a short idle), or typing
+  will become one huge step. Test: do the action, press Undo once, and check the old text is back.
+
+SAVED DRAFTS AND TEMPORARY FILES
+  - Autosave the person's work only after a real edit (a key, a paste, an Insert). Do not
+    autosave inside Clear, New, Open, Undo or Redo, and do not write from the stop function
+    unless a real edit is still waiting. If the person leaves right after Clear, or after
+    Clear and Undo, the last real work is still on disk.
+  - A Send to copy must remain readable after the sending screen closes, until the receiving
+    app has opened it. Reuse a fixed send filename; do not delete it on screen exit.
+  - Previews and Send to copies go in aio_paths.tool_dir("Your App Name") / "preview" or "send".
+    Use a few fixed or numbered names so they get reused, and delete the extras in the
+    stop function when the person leaves, except any copy handed to Send to.
+  - A file picker for Open lists only the types the app accepts. Do not offer "All files".
+
+CHECK BEFORE FINISHING (every app; skip what the app doesn't have)
+  - Make some work, leave the app and come back: it is still there.
+  - Verify no global bindings are removed and no scheduled callback survives the screen.
+  - Stop a job, immediately start another, then leave: no stale job commits or deletes its files.
+  - Check model declarations, consent, model_path and actual download destination.
+  - Check Python setup commands and subprocess imports with only the declared packages.
+    Use a clean environment and verify the actual interpreter and PYTHONPATH; no global fallback.
+    Test harmless version/import probes before commands that install or change system software.
+  - Then try Save as over the original file: the app refuses.
+  - Open another file without editing it, press Clear, then Undo, leave and come back: the
+    earlier saved work is still there (not the file you only opened).
+  - Fresh app, never edited: press Clear, then Undo, leave. Nothing was written to disk.
+  - There is an Open button, and dropping a file works too.
+  - Open a file, then Save as with the same name: refused. Leave, come back, try again: refused.
+  - Save as with a name ending the app does not make (such as .png in a text app): refused.
+  - Open, drop, and Send to a binary file and a file with the wrong ending: each refused in
+    plain words, and the work on screen is not replaced.
+  - Press New or Reset: nothing saved can be lost without the app asking first.
+  - Type in the middle of a text box and pause: the cursor stays where it was.
+
+WHAT DJINN BIN CAN'T DO YET
+- Remove software installed on the computer with a button. It shows your removal steps instead.

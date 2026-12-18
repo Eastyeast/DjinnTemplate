@@ -1,0 +1,21 @@
+ENHANCED DJINN v1
+
+Required container format; legacy renamed ZIP files are not accepted.
+Use Python 3.12 and the included packer. From the template directory:
+  python djinn_enhanced.py pack Template MyApp.djinn
+  python djinn_enhanced.py verify MyApp.djinn
+  python check_app.py MyApp.djinn
+  python check_app.py MyApp.djinn --startup
+Never execute untrusted app code.
+
+Binary layout (big endian):
+  8 bytes: DJINN followed by CR, LF, 0x1A
+  2 bytes: unsigned version, 1
+  8 bytes: unsigned ZIP payload length
+  32 bytes: raw SHA-256 digest of the ZIP payload
+  Remaining bytes: standard ZIP payload of the declared length
+No trailing bytes. Hash validation detects corruption, not publisher identity.
+The same 20 app rules apply. Include THIRD_PARTY_NOTICES.md for Rule 7;
+the host checks the original three required container members, while the template
+checker also checks for the notices file and obvious bundled dependencies. The existing app manifest djinn_version remains 1.0;
+container version is separate. Do not change app versions solely for repackaging.
