@@ -1,0 +1,38 @@
+name: Publish DjinnTemplate v1.1
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/template-v1-1.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Eastyeast/DjinnTemplate' && github.event.before == '7d9dca072ff80da3e836777c2e236a26dd07ac6a'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7d9dca072ff80da3e836777c2e236a26dd07ac6a
+          persist-credentials: false
+      - name: Publish tested template and release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Eastyeast/DjinnTemplate
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=DjinnTemplate/ -o DjinnTemplate.zip HEAD
+          unzip -tq DjinnTemplate.zip
+          cat > notes.md <<'END'
+          ## What's new
+          
+          - **Games** is now a built-in category. Set `"category": "Games"` in a game's `info.json` to put it in the Games tab in [Djinn Bin v1.1](https://github.com/Eastyeast/DjinnBin/releases/tag/v1.1).
+          - **Fewer confirmations.** Clear, Reset, New game and New snip should work immediately. The rules explain how to preserve drafts and game progress and when to ask before deleting files, overwriting work or downloading optional software.
+          - **Better checks.** The validator flags unrecognized category names for review. The testing checklist now covers game placement, restarting without losing a save, and cancelling destructive actions.
+          
+          ## Download
+          
+          Use **DjinnTemplate.zip** below for the complete template, starter app, reference files and checker. The starter remains a text editor in Everyday.
+          
+          The starter and all three [released games](https://github.com/Eastyeast/DjinnApps/releases/tag/v1.1) passed validation and Linux startup and reopen tests. Windows was not tested.
+          END
+          gh release create v1.1 DjinnTemplate.zip --target 7d9dca072ff80da3e836777c2e236a26dd07ac6a --title "DjinnTemplate v1.1" --notes-file notes.md --latest
