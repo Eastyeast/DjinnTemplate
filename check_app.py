@@ -14,6 +14,16 @@ import sys
 import zipfile
 
 
+CATEGORIES = ("Images", "Video", "Audio", "Files", "Everyday", "Downloads", "System", "Games", "Extras")
+
+
+def category_warnings(info):
+    category = info.get("category")
+    if category is not None and category not in CATEGORIES:
+        return [f"Check category {category!r}. Built-in names: {', '.join(CATEGORIES)}. Use Games for games."]
+    return []
+
+
 # Implementation details of the theme's Tk/CustomTkinter wrappers.
 # These attributes are not a public API and may disappear with the active skin.
 _PRIVATE_WIDGET_FIELDS = {
@@ -293,6 +303,7 @@ def main():
             info = aio_djinn.inspect(args.archive)
             with zipfile.ZipFile(args.archive) as z:
                 errors, warnings = check_source(z, theme)
+                warnings.extend(category_warnings(info))
                 errors.extend(check_python(info))
                 setup_errors, setup_warnings = check_setup_commands(info)
                 errors.extend(setup_errors)

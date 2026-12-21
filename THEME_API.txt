@@ -104,6 +104,9 @@ to update it and move on.
 
 ConfirmBar(parent, confirm_text='Yes', cancel_text='Cancel', kind='danger', **kw)
 Inline replacement for messagebox.askyesno / askokcancel.
+Use it once for destructive actions or required consent when no existing dialog covers
+the decision. Skip it for routine Clear, Reset, New game and New snip. For simple
+feedback use StatusLine. See DJINN_RULES.txt, rules 5, 8, 11 and 16.
 
 Hidden until .ask() is called. Not blocking -- pass callbacks instead
 of checking a return value:

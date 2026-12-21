@@ -38,14 +38,13 @@ THE RULES
  5. Only apps where the person builds, edits or arranges something have Undo and Redo (a text
     or image editor, a list they arrange). Apps that only view, scan, download, convert,
     calculate or time things leave Undo and Redo out completely: no buttons, no history.
-    If in doubt, leave them out. Everything else in this rule applies only to apps that have them.
-    If something can't be undone, such as deleting a file, ask first.
-    One action is ONE Undo press. A snapshot history is also valid; native Tk Undo is optional.
+    If in doubt, leave them out. All apps follow the confirmation rules in 8 and 11.
+    In editors, one action is ONE Undo press. Snapshot history is also valid.
     New, Open, Clear, Insert and Paste-all each come back with a
     single Undo, never a blank in between (see "Undo in a Tkinter Text" below).
-    Undo is forgotten when the person leaves the app. So anything that would replace saved
-    work or progress, where only Undo could bring it back (New game, Reset, Start over),
-    asks first.
+    Undo ends when the person leaves. Preserve pending edits before switching work (rule 16).
+    Start a new game, deal or run immediately. Keep the last saved progress until the
+    player makes a real move. Leaving a fresh, untouched game must preserve the old save.
  6. Explain anything extra in simple steps. Locations are inside the Djinn Bin folder.
     Never use a username or a fixed drive, in the code or the instructions.
     Do not include personal data, private paths, credentials, saved settings, or test logs
@@ -69,9 +68,14 @@ THE RULES
     AI can inspect archive contents and read published terms, but cannot establish
     ownership, permission, or every jurisdiction's legal requirements.
  8. If the app could use a Clear button, it has one. Clear never deletes files.
-    If it would wipe unsaved work, ask first or let Undo bring it back. This includes
-    results, scan lists and history shown on screen, not only things being edited. Clear
-    also must not overwrite saved work on disk unless Undo can restore it.
+    Make routine actions immediate. Skip confirmation for clearing results or a queue,
+    resetting a timer, taking another snip, opening files and starting over. A clearly
+    labeled action is enough. Use a short status message if feedback is useful.
+    For a tool with pasted links and a queue, use one Clear button for both. Stop any
+    affected jobs safely. Keep files on disk. Never turn Clear into Delete.
+    Protect unsaved edits with Undo, a recoverable draft or a previous-item action.
+    If a capture or picker is cancelled, keep the current work. If a pending save fails,
+    keep the work on screen. For an unavoidable destructive action, follow rule 11.
  9. Use Djinn Bin's theme (import theme) for the screen. Don't create unthemed widgets or
     a separate Tk root/mainloop. tkinter variables, constants, events, dialogs patched by
     theme.init(), and ttk widgets explicitly styled by theme.py are allowed. Use local
@@ -100,6 +104,12 @@ THE RULES
     list of what it accepts and makes).
 11. Be safe and honest. No hidden downloads or internet use, no secret data collecting,
     and no changing Djinn Bin, other apps or the person's files without being asked.
+    Ask once before deleting files, overwriting saved work or permanently discarding
+    unrecoverable edits. Get consent before uploading private data or downloading optional
+    models or software. Explain what will change and give a clear way to cancel.
+    Use the existing picker or Add app consent if it already covers that action. Never
+    ask twice. Choosing a scope or destination is still appropriate when needed.
+    Keep the original-file protections below even if a person confirms an overwrite.
     Check a file is really the kind the app takes before opening it (by its ending, and for
     text apps by checking it is not binary, for example it has no NUL bytes), and say so in
     plain words if it is not. Put these checks in ONE function that every way a file gets in
@@ -243,8 +253,10 @@ Optional: category, max_files (a number or "any"), alone (types from accepts tha
 go one file at a time), instructions (a plain text string,
 not a list), author.
 Choose the most appropriate default category: Images, Video, Audio, Files, Everyday,
-Downloads, System or Extras. Use these exact names in "category". Djinn Bin uses the
-last category when an app requests one that does not exist in the person's settings.
+Downloads, System, Games or Extras. Use these exact names in "category".
+For every game, set "category": "Games" in info.json, regardless of difficulty.
+Djinn Bin v1.1 includes Games by default. Older launchers can use the last category
+when a requested category is missing. A folder name alone does not assign a category.
 
 
 EXTRA SOFTWARE (leave these out if none is needed)
@@ -381,7 +393,13 @@ CHECK BEFORE FINISHING (every app; skip what the app doesn't have)
   - Save as with a name ending the app does not make (such as .png in a text app): refused.
   - Open, drop, and Send to a binary file and a file with the wrong ending: each refused in
     plain words, and the work on screen is not replaced.
-  - Press New or Reset: nothing saved can be lost without the app asking first.
+  - Try Clear, New, Reset and a second capture where available. No routine prompt appears.
+    Cancel a selection and check the old work. Reopen after a reset without editing and
+    verify the last saved work is intact. Check that Clear leaves downloaded files alone.
+  - For games, add the package to a fresh Djinn Bin v1.1 and check the Games tab.
+    Start over, leave before the first move and verify that the previous save still loads.
+  - Try a deletion, an allowed overwrite and an optional download where applicable.
+    Check for one consent step each. Cancel and verify that nothing changed.
   - Type in the middle of a text box and pause: the cursor stays where it was.
 
 WHAT DJINN BIN CAN'T DO YET
