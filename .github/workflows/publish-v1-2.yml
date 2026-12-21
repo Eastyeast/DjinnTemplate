@@ -1,0 +1,28 @@
+name: Publish DjinnTemplate v1.2
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v1-2.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Eastyeast/DjinnTemplate' && github.event.before == '23f509b4e4ed19ac131befdd31d7fb91b52e4c53'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 23f509b4e4ed19ac131befdd31d7fb91b52e4c53
+          persist-credentials: false
+      - name: Package and release DjinnTemplate v1.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Eastyeast/DjinnTemplate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 23f509b4e4ed19ac131befdd31d7fb91b52e4c53
+          awk 'NR == 1 {next} /^# / {exit} {print}' CHANGELOG.md > notes.md
+          test -s notes.md
+          git archive --format=zip --prefix=DjinnTemplate/ -o DjinnTemplate-v1.2.zip HEAD
+          unzip -tq DjinnTemplate-v1.2.zip
+          gh release create v1.2 DjinnTemplate-v1.2.zip --target 23f509b4e4ed19ac131befdd31d7fb91b52e4c53 --title "DjinnTemplate v1.2" --notes-file notes.md --latest
