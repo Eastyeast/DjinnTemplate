@@ -17,5 +17,5 @@ Binary layout (big endian):
 No trailing bytes. Hash validation detects corruption, not publisher identity.
 The same 20 app rules apply. Include THIRD_PARTY_NOTICES.md for Rule 7;
 the host checks the original three required container members, while the template
-checker also checks for the notices file and obvious bundled dependencies. The existing app manifest djinn_version remains 1.0;
-container version is separate. Do not change app versions solely for repackaging.
+checker also checks for the notices file and obvious bundled dependencies. Use djinn_version 1.2 for apps targeting Djinn Bin v1.2.
+The container version is separate. Do not change app versions solely for repackaging.

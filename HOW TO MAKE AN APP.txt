@@ -1,8 +1,10 @@
 1. Give the AI this whole DjinnTemplate.zip, not just the rules.
 2. Describe the requested app. Ask for a finished .djinn file and a rule-by-rule test report.
-   Choose the category in info.json. For games use "category": "Games" (Djinn Bin v1.1).
+   Choose the category in info.json. For games use "category": "Games" (Djinn Bin v1.2).
    Skip routine confirmations for Clear, Reset, New game and repeat captures. Preserve
    recoverable work and follow rules 5, 8, 11 and 16 for destructive actions and consent.
+   Keep drafts in aio_paths.session_dir(NAME) and scratch files in aio_paths.temp_dir(NAME).
+   Keep permanent saves separate. Test the session behavior in Rule 16 in Djinn Bin v1.2.
 3. Build the Enhanced .djinn using: python djinn_enhanced.py pack Template MyApp.djinn
    The source folder contains info.json, app.py, LICENSE and THIRD_PARTY_NOTICES.md at its root.
    Never rename a plain ZIP to .djinn. Legacy archives are rejected.

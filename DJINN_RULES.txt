@@ -1,4 +1,4 @@
-THE DJINN RULES
+THE DJINN RULES v1.2
 
 If you are an AI: build the app the person asks for, starting from the Template folder.
 Do not break any rule below. If a request would break one, say so instead of doing it.
@@ -190,7 +190,22 @@ THE RULES
     compatibility requirement exists. Do not ask users to change system Python.
 15. Have a name, version, icon and short description, and say which Djinn Bin version
     the app was made for. An author is optional.
-16. Updates keep the person's settings and saved work. An autosaved draft must never
+16. Updates keep the person's settings and saved work. Follow the Djinn Bin session policy.
+    Use the exact info.json name for NAME. Store unfinished work, pasted links and completed
+    scan results in aio_paths.session_dir(NAME). Write recovery checkpoints atomically even
+    with Remember previous sessions off. Switching apps keeps them. Flush pending edits on
+    leaving. Never erase checkpoints in a page cleanup callback. After a crash, restore the
+    last valid checkpoint when the app opens. Never restart a transfer or destructive action
+    just because it was on screen. Validate recovered paths and require fresh consent.
+    Normal exit clears the session by default. The launcher handles Remember previous
+    sessions and the per-app Use global, Remember or Clear on exit override. It also removes
+    aio_paths.temp_dir(NAME) on normal exit regardless of settings. Never offer either folder
+    as a save destination. Keep dependencies needed by a draft with that draft.
+    Use aio_paths.tool_dir(NAME, ...) for saved files, notes, settings, game progress,
+    downloaded models and encrypted vaults. Never checkpoint secrets or unlocked vault
+    contents. Use aio_paths.remember_text(NAME, "links", widget) only for non-secret Text
+    or StringVar inputs. It follows explicit clears. For an editor use the starter instead.
+    An autosaved editor draft must never
     replace good saved work with an emptied or cleared state: after Clear, New or Open, write
     nothing to disk until the person makes a new edit, so leaving the app and coming back
     still shows the last real work. Never save a temporary state such as "Scanning...".
@@ -246,7 +261,7 @@ The ZIP payload has these four files at its root (not inside a folder):
   LICENSE     an open source license
   THIRD_PARTY_NOTICES.md  dependency credits and license information (or none)
 
-info.json needs: name, version, icon, description, djinn_version ("1.0"), difficulty,
+info.json needs: name, version, icon, description, djinn_version ("1.2"), difficulty,
 accepts, mix (true or false), makes.
 Use plain extension names without a dot or wildcard (e.g. "txt").
 Optional: category, max_files (a number or "any"), alone (types from accepts that only
@@ -255,7 +270,7 @@ not a list), author.
 Choose the most appropriate default category: Images, Video, Audio, Files, Everyday,
 Downloads, System, Games or Extras. Use these exact names in "category".
 For every game, set "category": "Games" in info.json, regardless of difficulty.
-Djinn Bin v1.1 includes Games by default. Older launchers can use the last category
+Djinn Bin v1.2 includes Games by default. Older launchers can use the last category
 when a requested category is missing. A folder name alone does not assign a category.
 
 
@@ -371,13 +386,17 @@ SAVED DRAFTS AND TEMPORARY FILES
     Clear and Undo, the last real work is still on disk.
   - A Send to copy must remain readable after the sending screen closes, until the receiving
     app has opened it. Reuse a fixed send filename; do not delete it on screen exit.
-  - Previews and Send to copies go in aio_paths.tool_dir("Your App Name") / "preview" or "send".
+  - Disposable previews and Send to copies go in aio_paths.temp_dir(NAME).
     Use a few fixed or numbered names so they get reused, and delete the extras in the
     stop function when the person leaves, except any copy handed to Send to.
   - A file picker for Open lists only the types the app accepts. Do not offer "All files".
 
 CHECK BEFORE FINISHING (every app; skip what the app doesn't have)
-  - Make some work, leave the app and come back: it is still there.
+  - Make some work, leave the app and come back. Check the draft is still there.
+  - Quit Djinn Bin normally. By default the draft is gone. Repeat with Remember on,
+    then test both per-app overrides. Check permanent saves and game progress every time.
+  - Force-stop a disposable test installation after a checkpoint with Remember off.
+    Relaunch and verify recovery. Quit normally and verify cleanup on the next launch.
   - Verify no global bindings are removed and no scheduled callback survives the screen.
   - Stop a job, immediately start another, then leave: no stale job commits or deletes its files.
   - Check model declarations, consent, model_path and actual download destination.
@@ -396,7 +415,7 @@ CHECK BEFORE FINISHING (every app; skip what the app doesn't have)
   - Try Clear, New, Reset and a second capture where available. No routine prompt appears.
     Cancel a selection and check the old work. Reopen after a reset without editing and
     verify the last saved work is intact. Check that Clear leaves downloaded files alone.
-  - For games, add the package to a fresh Djinn Bin v1.1 and check the Games tab.
+  - For games, add the package to a fresh Djinn Bin v1.2 and check the Games tab.
     Start over, leave before the first move and verify that the previous save still loads.
   - Try a deletion, an allowed overwrite and an optional download where applicable.
     Check for one consent step each. Cancel and verify that nothing changed.

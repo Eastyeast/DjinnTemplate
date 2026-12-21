@@ -1,4 +1,4 @@
-# DjinnTemplate
+# DjinnTemplate v1.2
 
 Create your own apps for [Djinn Bin](https://github.com/Eastyeast/DjinnBin) using AI, or write them yourself.
 
@@ -12,9 +12,13 @@ Create your own apps for [Djinn Bin](https://github.com/Eastyeast/DjinnBin) usin
 4. Some rules cannot be fully tested by AI. Manually test the remaining behaviors in Djinn Bin, especially actual Windows/Linux behavior, navigation, file operations and background jobs.
 5. Open Djinn Bin, choose **+ Add app**, and install your trusted `.djinn` file.
 
+## Sessions
+
+The starter uses the v1.2 session and temporary folders. Rule 16 covers crash recovery, normal exit, app overrides and permanent saves. Test a real launcher exit as well as page navigation. The startup checker only exercises page navigation.
+
 ## Categories and confirmations
 
-Set `"category": "Games"` in a game's `info.json` to place it in the Games tab on [Djinn Bin v1.1](https://github.com/Eastyeast/DjinnBin/releases/tag/v1.1). The starter is a text editor, so its category is Everyday. See the [category list and rules](DJINN_RULES.txt).
+Set `"category": "Games"` in a game's `info.json` to place it in the Games tab on [Djinn Bin v1.2](https://github.com/Eastyeast/DjinnBin). The starter is a text editor, so its category is Everyday. See the [category list and rules](DJINN_RULES.txt).
 
 Clear, Reset, New game and New snip should work immediately. Preserve drafts and saved progress so a person can start over safely. Ask once before deleting files, overwriting saved work, losing unrecoverable edits or starting an optional download that needs consent. Reuse the confirmation in the file picker or installer when it already covers the action.
 

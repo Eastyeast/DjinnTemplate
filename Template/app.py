@@ -32,9 +32,9 @@ def build(parent, root):
     status.pack(side='bottom', anchor='w', padx=16, pady=8)
     text = theme.Text(page, undo=False, wrap='word')
     text.pack(fill='both', expand=True, padx=16, pady=8)
-    folder = aio_paths.tool_dir(NAME)
+    folder = aio_paths.session_dir(NAME)
     draft = folder / 'draft.json'
-    send = folder / 'send' / 'current.txt'
+    send = aio_paths.temp_dir(NAME) / 'current.txt'
     state = {'text': '', 'original': None, 'encoding': 'utf-8'}
     past, future = [], []
     pending = False
@@ -135,7 +135,7 @@ def build(parent, root):
             if path.suffix.lower() != '.txt':
                 raise ValueError('Save as a .txt file.')
             originals = [s['original'] for s in [state, *past, *future] if s['original']]
-            if draft.resolve() == path or send.parent.resolve() in path.parents:
+            if draft.parent.resolve() in path.parents or send.parent.resolve() in path.parents:
                 raise ValueError('Choose a location outside the draft and send files.')
             for original in originals:
                 p = Path(original)
